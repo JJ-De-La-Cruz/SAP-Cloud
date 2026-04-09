@@ -1,0 +1,29 @@
+---
+applications:
+- name: bookshop-srv
+  path: gen/srv
+  memory: 256M
+  buildpacks:
+    - nodejs_buildpack
+  services:
+    - bookshop-db
+    - bookshop-uaa
+  env:
+    NODE_ENV: production
+
+- name: bookshop-app
+  path: app/admin/dist
+  memory: 256M
+  buildpacks:
+    - staticfile_buildpack
+  routes:
+    - route: bookshop-app-e9f6492atrial.cfapps.us10-001.hana.ondemand.com
+  env:
+    destinations: >
+      [
+        {
+          "name": "bookshop-srv",
+          "url": "https://e9f6492atrial-dev-bookshop-srv.cfapps.us10-001.hana.ondemand.com",
+          "forwardAuthToken": true
+        }
+      ]

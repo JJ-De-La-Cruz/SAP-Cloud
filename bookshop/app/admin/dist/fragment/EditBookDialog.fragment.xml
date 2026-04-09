@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:form="sap.ui.layout.form">
+    <Dialog
+        title="Editar Libro"
+        contentWidth="500px">
+        <content>
+            <form:SimpleForm
+                editable="true"
+                layout="ResponsiveGridLayout"
+                labelSpanXL="4"
+                labelSpanL="4"
+                labelSpanM="4"
+                labelSpanS="12">
+                <Label text="ID" />
+                <Text text="{editBook>/ID}" />
+
+                <Label text="Título" required="true" />
+                <Input
+                    value="{editBook>/title}"
+                    maxLength="111"
+                    required="true"
+                    valueStateText="El título es obligatorio"
+                    valueState="{= ${editBook>/title} ? 'None' : 'Error'}" />
+
+                <Label text="Descripción" />
+                <TextArea
+                    value="{editBook>/descr}"
+                    maxLength="1111"
+                    rows="3" />
+
+                <Label text="Autor" required="true" />
+                <Select
+                    id="editAuthorSelect"
+                    items="{/Authors}"
+                    selectedKey="{editBook>/author_ID}">
+                    <core:Item
+                        key="{ID}"
+                        text="{name}" />
+                </Select>
+
+                <Label text="Género" required="true" />
+                <Select
+                    id="editGenreSelect"
+                    items="{/Genres}"
+                    selectedKey="{editBook>/genre_ID}">
+                    <core:Item
+                        key="{ID}"
+                        text="{name}" />
+                </Select>
+
+                <Label text="Stock" required="true" />
+                <Input
+                    value="{editBook>/stock}"
+                    type="Number"
+                    required="true"
+                    liveChange="onStockInputChange"
+                    valueStateText="El stock debe ser un número no negativo"
+                    valueState="{= ${editBook>/stock} >= 0 ? 'None' : 'Error'}" />
+
+                <Label text="Precio" required="true" />
+                <Input
+                    value="{editBook>/price}"
+                    type="Number"
+                    required="true"
+                    liveChange="onPriceInputChange"
+                    valueStateText="El precio debe ser un número positivo"
+                    valueState="{= ${editBook>/price} >= 0 ? 'None' : 'Error'}" />
+
+                <Label text="Moneda" required="true" />
+                <Select
+                    id="editCurrencySelect"
+                    selectedKey="{editBook>/currency_code}"
+                    items="{
+                        path: '/SupportedCurrencies',
+                        sorter: { path: 'code' }
+                    }">
+                    <core:Item
+                        key="{code}"
+                        text="{code}" />
+                </Select>
+            </form:SimpleForm>
+        </content>
+        <beginButton>
+            <Button
+                text="Guardar"
+                press="onEditBookConfirm"
+                type="Emphasized" />
+        </beginButton>
+        <endButton>
+            <Button
+                text="Cancelar"
+                press="onEditBookCancel"
+                type="Reject" />
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

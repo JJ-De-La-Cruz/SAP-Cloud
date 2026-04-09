@@ -1,0 +1,28 @@
+PROCEDURE "sap.capire.bookshop.createBook" (
+IN p_title NVARCHAR(111),
+IN p_descr NVARCHAR(1111),
+IN p_author_id INTEGER,
+IN p_genre_id INTEGER,
+IN p_stock INTEGER,
+IN p_price DECIMAL(9,2),
+IN p_currency_code NVARCHAR(3),
+OUT new_id INTEGER
+)
+LANGUAGE SQLSCRIPT
+SQL SECURITY INVOKER
+AS
+BEGIN
+    -- Obtener el próximo ID
+    DECLARE v_max_id INTEGER;
+    SELECT COALESCE(MAX("ID"), 0) + 1 INTO v_max_id
+    FROM "SAP_CAPIRE_BOOKSHOP_BOOKS";
+    
+    -- Insertar el nuevo libro
+    INSERT INTO "SAP_CAPIRE_BOOKSHOP_BOOKS" (
+        "ID", "TITLE", "DESCR", "AUTHOR_ID", "GENRE_ID", "STOCK", "PRICE", "CURRENCY_CODE"
+    ) VALUES (
+        :v_max_id, :p_title, :p_descr, :p_author_id, :p_genre_id, :p_stock, :p_price, :p_currency_code
+    );
+    
+    new_id := :v_max_id;
+END;

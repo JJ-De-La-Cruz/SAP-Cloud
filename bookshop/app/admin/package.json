@@ -1,0 +1,17 @@
+{
+  "name": "sap.capire.bookshop.admin",
+  "version": "1.0.0",
+  "description": "Admin application for Bookshop",
+  "private": true,
+  "sapux": true,
+  "devDependencies": {
+    "@ui5/cli": "^3.11.6",
+    "ui5-middleware-simpleproxy": "^3.4.0"
+  },
+  "scripts": {
+    "build": "ui5 build --clean-dest --dest dist",
+    "build:ui": "npm run build",
+    "ui5": "ui5 serve",
+    "start": "ui5 serve"
+  }
+}

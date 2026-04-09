@@ -1,0 +1,8 @@
+<mvc:View
+    controllerName="sap.capire.bookshop.admin.controller.App"
+    xmlns="sap.m"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true">
+    <App id="app">
+    </App>
+</mvc:View>

@@ -1,0 +1,11 @@
+{
+    "name": "bookshop-approuter",
+    "version": "1.0.0",
+    "description": "Approuter for bookshop application",
+    "dependencies": {
+      "@sap/approuter": "^14.0.0"
+    },
+    "scripts": {
+      "start": "node node_modules/@sap/approuter/approuter.js"
+    }
+  }

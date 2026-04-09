@@ -1,0 +1,2 @@
+sap.ui.define(["sap/ui/core/UIComponent","sap/ui/Device","sap/ui/model/json/JSONModel"],function(e,i,t){"use strict";return e.extend("sap.capire.bookshop.admin.Component",{metadata:{manifest:"json"},init:function(){e.prototype.init.apply(this,arguments);var n=new t(i);n.setDefaultBindingMode("OneWay");this.setModel(n,"device");this.getRouter().initialize()},createContent:function(){var e=sap.ui.view({type:sap.ui.core.mvc.ViewType.XML,viewName:"sap.capire.bookshop.admin.view.App"});return e}})});
+//# sourceMappingURL=Component.js.map

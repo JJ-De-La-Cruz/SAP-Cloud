@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:form="sap.ui.layout.form">
+    <Dialog
+        title="Crear Nuevo Libro"
+        contentWidth="500px">
+        <content>
+            <form:SimpleForm
+                editable="true"
+                layout="ResponsiveGridLayout"
+                labelSpanXL="4"
+                labelSpanL="4"
+                labelSpanM="4"
+                labelSpanS="12">
+                <Label text="Título" required="true" />
+                <Input
+                    value="{newBook>/title}"
+                    maxLength="111"
+                    required="true"
+                    valueStateText="El título es obligatorio"
+                    valueState="{= ${newBook>/title} ? 'None' : 'Error'}" />
+
+                <Label text="Descripción" />
+                <TextArea
+                    value="{newBook>/descr}"
+                    maxLength="1111"
+                    rows="3" />
+
+                <Label text="Autor" required="true" />
+                <Select
+                    id="authorSelect"
+                    items="{/Authors}"
+                    selectedKey="{newBook>/author_id}">
+                    <core:Item
+                        key="{ID}"
+                        text="{name}" />
+                </Select>
+
+                <Label text="Género" required="true" />
+                <Select
+                    id="genreSelect"
+                    items="{/Genres}"
+                    selectedKey="{newBook>/genre_id}">
+                    <core:Item
+                        key="{ID}"
+                        text="{name}" />
+                </Select>
+
+                <Label text="Stock" required="true" />
+                <Input
+                    value="{newBook>/stock}"
+                    type="Number"
+                    required="true"
+                    liveChange="onStockInputChange"
+                    valueStateText="El stock debe ser un número no negativo"
+                    valueState="{= ${newBook>/stock} >= 0 ? 'None' : 'Error'}" />
+
+                <Label text="Precio" required="true" />
+                <Input
+                    value="{newBook>/price}"
+                    type="Number"
+                    required="true"
+                    liveChange="onPriceInputChange"
+                    valueStateText="El precio debe ser un número positivo"
+                    valueState="{= ${newBook>/price} >= 0 ? 'None' : 'Error'}" />
+
+                <Label text="Moneda" required="true" />
+                <Select
+                    id="currencySelect"
+                    items="{
+                        path: '/SupportedCurrencies',
+                        sorter: { path: 'code' }
+                    }"
+                    selectedKey="{newBook>/currency_code}">
+                    <core:Item
+                        key="{code}"
+                        text="{code}" />
+                </Select>
+            </form:SimpleForm>
+        </content>
+        <beginButton>
+            <Button
+                text="Crear"
+                press="onCreateBookConfirm"
+                type="Emphasized" />
+        </beginButton>
+        <endButton>
+            <Button
+                text="Cancelar"
+                press="onCreateBookCancel"
+                type="Reject" />
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

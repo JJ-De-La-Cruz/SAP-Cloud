@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mvc:View
+    controllerName="sap.capire.bookshop.admin.controller.List"
+    xmlns="sap.m"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:semantic="sap.f.semantic"
+    xmlns:core="sap.ui.core"
+    xmlns:l="sap.ui.layout">
+    
+    <semantic:SemanticPage 
+        id="listPage" 
+        headerPinnable="false" 
+        toggleHeaderOnTitleClick="false"
+        preserveHeaderStateOnScroll="false">
+        
+        <semantic:titleHeading>
+            <Title 
+                text="{i18n>bookListTitle}" 
+                level="H2" 
+                titleStyle="H2"/>
+        </semantic:titleHeading>
+        
+        <semantic:content>
+            <VBox class="sapUiResponsiveMargin">
+                <SearchField 
+                    id="searchField"
+                    width="100%"
+                    search=".onSearch"
+                    placeholder="Buscar libros por título o autor"/>
+                
+                <Table
+                    id="booksTable"
+                    width="auto"
+                    items="{
+                        path: '/Books',
+                        sorter: {
+                            path: 'title',
+                            descending: false
+                        },
+                        parameters: {
+                            $count: true
+                        }
+                    }"
+                    growing="true"
+                    growingScrollToLoad="true"
+                    noDataText="{i18n>noDataAvailable}"
+                    busyIndicatorDelay="0"
+                    class="sapUiResponsiveMargin">
+                    
+                    <headerToolbar>
+                        <Toolbar>
+                            <Title text="Lista de Libros" level="H3"/>
+                            <ToolbarSpacer/>
+                            <Button 
+                                icon="sap-icon://refresh" 
+                                press=".onRefresh"
+                                tooltip="Actualizar lista"/>
+                        </Toolbar>
+                    </headerToolbar>
+                    
+                    <columns>
+                        <Column minScreenWidth="Tablet" demandPopin="true">
+                            <Text text="ID" />
+                        </Column>
+                        <Column>
+                            <Text text="Título" />
+                        </Column>
+                        <Column minScreenWidth="Tablet" demandPopin="true">
+                            <Text text="Autor" />
+                        </Column>
+                        <Column hAlign="Right">
+                            <Text text="Stock" />
+                        </Column>
+                        <Column hAlign="Right">
+                            <Text text="Precio" />
+                        </Column>
+                        <Column>
+                            <Text text="Acciones" />
+                        </Column>
+                    </columns>
+                    
+                    <items>
+                        <ColumnListItem 
+                            type="Navigation" 
+                            press=".onItemPress"
+                            highlight="{= ${stock} &lt; 10 ? 'Warning' : 'None'}">
+                            <cells>
+                                <Text text="{ID}" />
+                                <Text text="{title}" />
+                                <Text text="{author/name}" />
+                                <Text 
+                                    text="{stock}" 
+                                    textAlign="Right"
+                                    class="{= ${stock} &lt; 10 ? 'warningStockText' : ''}"/>
+                                <ObjectNumber
+                                    number="{
+                                        parts: [
+                                            {path: 'price'},
+                                            {path: 'currency_code'}
+                                        ],
+                                        type: 'sap.ui.model.type.Currency',
+                                        formatOptions: {showMeasure: true}
+                                    }"
+                                    state="{= ${price} > 50 ? 'Error' : 'None'}"
+                                    numberUnit="" />
+                                <HBox>
+                                    <Button 
+                                        icon="sap-icon://edit" 
+                                        press=".onEdit"
+                                        tooltip="Editar libro"/>
+                                    <Button 
+                                        icon="sap-icon://delete" 
+                                        press=".onDelete"
+                                        type="Reject"
+                                        tooltip="Eliminar libro"/>
+                                </HBox>
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+            </VBox>
+        </semantic:content>
+        
+        <semantic:addAction>
+            <semantic:AddAction press=".onAdd" />
+        </semantic:addAction>
+    </semantic:SemanticPage>
+</mvc:View>

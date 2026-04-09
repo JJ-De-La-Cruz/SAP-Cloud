@@ -1,0 +1,18 @@
+PROCEDURE "sap.capire.bookshop.deleteBook" (
+IN p_book_id INTEGER,
+OUT success INTEGER
+)
+LANGUAGE SQLSCRIPT
+SQL SECURITY INVOKER
+AS
+BEGIN
+    DELETE FROM "SAP_CAPIRE_BOOKSHOP_BOOKS"
+    WHERE "ID" = :p_book_id;
+    
+    -- Verificar si se eliminó alguna fila
+    IF ::ROWCOUNT > 0 THEN
+        success := 1; -- Éxito
+    ELSE
+        success := 0; -- No se encontró el libro
+    END IF;
+END;

@@ -1,0 +1,6 @@
+code,symbol,name,descr,minorUnit
+EUR,€,Euro,Moneda oficial de la Unión Europea,2
+USD,$,Dólar estadounidense,Moneda de los Estados Unidos,2
+GBP,£,Libra esterlina,Moneda del Reino Unido,2
+JPY,¥,Yen japonés,Moneda de Japón,0
+CHF,CHF,Franco suizo,Moneda de Suiza,2

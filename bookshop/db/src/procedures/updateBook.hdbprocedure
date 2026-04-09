@@ -1,0 +1,32 @@
+PROCEDURE "sap.capire.bookshop.updateBook" (
+IN p_book_id INTEGER,
+IN p_title NVARCHAR(111),
+IN p_descr NVARCHAR(1111),
+IN p_author_id INTEGER,
+IN p_genre_id INTEGER,
+IN p_stock INTEGER,
+IN p_price DECIMAL(9,2),
+IN p_currency_code NVARCHAR(3),
+OUT success INTEGER
+)
+LANGUAGE SQLSCRIPT
+SQL SECURITY INVOKER
+AS
+BEGIN
+    UPDATE "SAP_CAPIRE_BOOKSHOP_BOOKS"
+    SET "TITLE" = :p_title,
+        "DESCR" = :p_descr,
+        "AUTHOR_ID" = :p_author_id,
+        "GENRE_ID" = :p_genre_id,
+        "STOCK" = :p_stock,
+        "PRICE" = :p_price,
+        "CURRENCY_CODE" = :p_currency_code
+    WHERE "ID" = :p_book_id;
+    
+    -- Verificar si se actualizó alguna fila
+    IF ::ROWCOUNT > 0 THEN
+        success := 1; -- Éxito
+    ELSE
+        success := 0; -- No se encontró el libro
+    END IF;
+END;

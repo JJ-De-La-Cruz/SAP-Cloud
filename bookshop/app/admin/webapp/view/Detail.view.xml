@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mvc:View
+    controllerName="sap.capire.bookshop.admin.controller.Detail"
+    xmlns="sap.m"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:semantic="sap.f.semantic"
+    xmlns:core="sap.ui.core">
+    
+    <semantic:SemanticPage 
+        id="detailPage" 
+        headerPinnable="false" 
+        toggleHeaderOnTitleClick="false">
+        
+        <semantic:titleHeading>
+            <Title 
+                text="{title}" 
+                level="H2" 
+                titleStyle="H2"/>
+        </semantic:titleHeading>
+        
+        <semantic:content>
+            <VBox class="sapUiResponsiveMargin">
+                <form:SimpleForm 
+                    editable="false" 
+                    layout="ResponsiveGridLayout"
+                    labelSpanXL="4" 
+                    labelSpanL="4" 
+                    labelSpanM="4" 
+                    labelSpanS="12"
+                    adjustLabelSpan="false">
+                    
+                    <form:content>
+                        <Label text="ID" />
+                        <Text text="{ID}" />
+                        
+                        <Label text="Título" />
+                        <Text text="{title}" />
+                        
+                        <Label text="Descripción" />
+                        <Text text="{descr}" />
+                        
+                        <Label text="Autor" />
+                        <HBox>
+                            <Text text="{author/name}" />
+                            <Link 
+                                text="Ver más" 
+                                press=".onShowAuthorDetails" 
+                                class="sapUiTinyMarginBegin"/>
+                        </HBox>
+                        
+                        <Label text="Género" />
+                        <Text text="{genre/name}" />
+                        
+                        <Label text="Stock" />
+                        <HBox>
+                            <Text 
+                                text="{stock}" 
+                                class="{= ${stock} &lt; 10 ? 'warningStockText' : ''}"/>
+                            <Button 
+                                icon="sap-icon://inventory" 
+                                press=".onManageStock"
+                                type="Transparent"
+                                class="sapUiTinyMarginBegin"
+                                tooltip="Gestionar Stock"/>
+                        </HBox>
+                        
+                        <Label text="Precio" />
+                        <ObjectNumber
+                            number="{
+                                parts: [
+                                    {path: 'price'},
+                                    {path: 'currency_code'}
+                                ],
+                                type: 'sap.ui.model.type.Currency',
+                                formatOptions: {showMeasure: true}
+                            }"
+                            state="{= ${price} > 50 ? 'Error' : 'None'}"
+                            emphasized="true"/>
+                        
+                        <Label text="Estado" />
+                        <ObjectStatus 
+                            text="{= ${stock} > 0 ? 'Disponible' : 'Agotado'}"
+                            state="{= ${stock} > 0 ? 'Success' : 'Error'}"/>
+                    </form:content>
+                </form:SimpleForm>
+                
+                <Panel 
+                    expandable="true" 
+                    expanded="false" 
+                    headerText="Información Adicional" 
+                    width="100%">
+                    <content>
+                        <VBox class="sapUiSmallMargin">
+                            <Label text="Fecha de creación" />
+                            <Text text="{createdAt}" />
+                            
+                            <Label text="Última actualización" />
+                            <Text text="{modifiedAt}" />
+                        </VBox>
+                    </content>
+                </Panel>
+            </VBox>
+        </semantic:content>
+        
+        <semantic:editAction>
+            <semantic:EditAction press=".onEdit" />
+        </semantic:editAction>
+        
+        <semantic:deleteAction>
+            <semantic:DeleteAction press=".onDelete" />
+        </semantic:deleteAction>
+        
+        <semantic:closeAction>
+            <semantic:CloseAction press=".onNavBack" />
+        </semantic:closeAction>
+    </semantic:SemanticPage>
+</mvc:View>

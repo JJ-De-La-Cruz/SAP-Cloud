@@ -1,0 +1,30 @@
+{
+    "xsappname": "bookshop",
+    "tenant-mode": "dedicated",
+    "scopes": [
+      {
+        "name": "$XSAPPNAME.User",
+        "description": "User"
+      },
+      {
+        "name": "$XSAPPNAME.Admin",
+        "description": "Administrator"
+      }
+    ],
+    "role-templates": [
+      {
+        "name": "User",
+        "description": "User",
+        "scope-references": [
+          "$XSAPPNAME.User"
+        ]
+      },
+      {
+        "name": "Admin",
+        "description": "Administrator",
+        "scope-references": [
+          "$XSAPPNAME.Admin"
+        ]
+      }
+    ]
+  }

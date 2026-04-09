@@ -1,0 +1,18 @@
+{
+  "welcomeFile": "index.html",
+  "authenticationMethod": "route",
+  "routes": [
+    {
+      "source": "^/odata/v4/admin/(.*)$",
+      "target": "$1",
+      "destination": "bookshop-srv",
+      "authenticationType": "xsuaa"
+    },
+    {
+      "source": "^/(.*)",
+      "target": "/$1",
+      "destination": "bookshop-app",
+      "authenticationType": "xsuaa"
+    }
+  ]
+}
